@@ -31,14 +31,17 @@ $READABLE_TRACE_ON_TTY=False
 $READABLE_TRACE_CONSERVATIVE=False
 
 
+def _filter_amalgam(s):
+    return '' if '__amalgam__.py' in s or 'readable-traceback.xsh' in s else s+'\n'
+
+
 def __flush(message):
     """
     Using sys.stderr.buffer.write for xonsh.
     """
     st = message + '\n'
     if $XONSH_READABLE_TRACEBACK:
-        rep = lambda s: '' if '__amalgam__.py' in s or 'readable-traceback.xsh' in s else s+'\n'
-        st = ''.join([rep(s) for s in message.split('\n')])
+        st = ''.join([_filter_amalgam(s) for s in message.split('\n')])
     sys.stderr.buffer.write(st.encode(encoding="utf-8"))
     sys.stderr.flush()
 backtrace._flush=__flush
