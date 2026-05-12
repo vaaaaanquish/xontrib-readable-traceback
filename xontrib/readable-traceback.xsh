@@ -44,7 +44,7 @@ def __flush(message):
 backtrace._flush=__flush
 
 
-def _print_exception(msg=None, exc_info=None):
+def _print_exception(msg=None, exc_info=None, source_msg=None):
     """
     Override xonsh.tools.print_exception.
     """
@@ -63,6 +63,8 @@ def _print_exception(msg=None, exc_info=None):
         with open(log_file, 'a') as f:
             traceback.print_exc(file=f)
 
+    if source_msg:
+       sys.stderr.write(source_msg + "\n")
     #backtrace_hock
     tpe, v, tb = sys.exc_info() if exc_info is None else exc_info
     if $XONSH_READABLE_TRACEBACK:
