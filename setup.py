@@ -10,7 +10,7 @@ install_requires = ['colorama>=0.3.7', 'pretty-traceback']
 
 setup(
     name='xontrib-readable-traceback',
-    version='0.4.2',
+    version='0.4.3',
     description='Traceback easier to see for xonsh.',
     long_description=open('README.md').read(),
     long_description_content_type="text/markdown",
