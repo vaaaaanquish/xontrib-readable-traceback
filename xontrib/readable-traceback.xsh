@@ -89,7 +89,7 @@ def _print_exception(msg=None, exc_info=None, source_msg=None):
         sys.stderr.write(msg)
 
 # Reemplazar la función de xonsh
-xonsh.tools.print_exception = print_exception
+xonsh.tools.print_exception = _print_exception
 
 # Configurar pretty-traceback al cargar el xontrib
 if $XONSH_READABLE_TRACEBACK:
